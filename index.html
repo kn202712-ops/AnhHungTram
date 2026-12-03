@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="vang-kim">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANH HÙNG TRẢM — Vũ Trụ Trò Chơi Indie (1..N &amp; n1.png..nN.png)</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #240905 0%, #5c2408 42%, #2c0d04 78%, #120503 100%);
+      --bg-overlay: radial-gradient(circle at 75% 15%, rgba(255, 214, 92, 0.16), transparent 52%),
+                    radial-gradient(circle at 18% 85%, rgba(214, 122, 20, 0.14), transparent 55%);
+      --surface: rgba(34, 14, 5, 0.9);
+      --surface-elev: rgba(54, 22, 8, 0.96);
+      --surface-glass: rgba(255, 255, 255, 0.06);
+      --text: #fff5d6;
+      --text-muted: #e2c282;
+      --accent: #f3c63f;
+      --accent-strong: #ffe68c;
+      --accent-contrast: #241000;
+      --accent-glow: rgba(243, 198, 63, 0.28);
+      --border: rgba(243, 198, 63, 0.36);
+      --border-strong: rgba(255, 230, 140, 0.82);
+      --danger: #ff5c6c;
+      --frame-max-w: 1180px;
+      --frame-scale: 1;
+    }
+
+    html[data-theme="do-huyet"] {
+      --bg-grad: linear-gradient(135deg, #220308 0%, #6e0d1d 42%, #3a0611 78%, #120105 100%);
+      --surface: rgba(42, 6, 13, 0.9);
+      --surface-elev: rgba(66, 10, 20, 0.96);
+      --text: #ffe6eb;
+      --text-muted: #f0a8b5;
+      --accent: #ff4760;
+      --accent-strong: #ff8a9b;
+      --accent-contrast: #260208;
+      --border: rgba(255, 92, 118, 0.38);
+      --border-strong: rgba(255, 148, 165, 0.85);
+    }
+
+    html[data-theme="xanh-ngoc-la"] {
+      --bg-grad: linear-gradient(135deg, #041f18 0%, #0b5942 44%, #07382b 80%, #02120e 100%);
+      --surface: rgba(7, 36, 28, 0.9);
+      --surface-elev: rgba(11, 56, 44, 0.96);
+      --text: #e2fff3;
+      --text-muted: #9ee8c9;
+      --accent: #32df96;
+      --accent-strong: #8effcf;
+      --accent-contrast: #032116;
+      --border: rgba(50, 223, 150, 0.36);
+      --border-strong: rgba(142, 255, 207, 0.82);
+    }
+
+    html[data-theme="cam-ruc"] {
+      --bg-grad: linear-gradient(135deg, #240c02 0%, #7a2d06 44%, #451603 80%, #140601 100%);
+      --surface: rgba(42, 16, 4, 0.9);
+      --surface-elev: rgba(66, 25, 6, 0.96);
+      --text: #fff0e3;
+      --text-muted: #f2be91;
+      --accent: #ff8524;
+      --accent-strong: #ffbc7d;
+      --accent-contrast: #260d00;
+      --border: rgba(255, 145, 54, 0.38);
+      --border-strong: rgba(255, 188, 125, 0.85);
+    }
+
+    html[data-theme="hong-tim"] {
+      --bg-grad: linear-gradient(135deg, #1d0626 0%, #5c165c 44%, #330b3d 80%, #100217 100%);
+      --surface: rgba(36, 9, 46, 0.9);
+      --surface-elev: rgba(58, 14, 74, 0.96);
+      --text: #ffe8f7;
+      --text-muted: #f0aedb;
+      --accent: #ff69be;
+      --accent-strong: #ffaddd;
+      --accent-contrast: #260319;
+      --border: rgba(255, 122, 200, 0.38);
+      --border-strong: rgba(255, 173, 221, 0.85);
+    }
+
+    html[data-theme="trang-bac"] {
+      --bg-grad: linear-gradient(135deg, #eef2f7 0%, #d7e0ec 45%, #e8eef6 80%, #cfd9e6 100%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-elev: rgba(244, 247, 252, 0.98);
+      --surface-glass: rgba(15, 23, 42, 0.05);
+      --text: #131c2e;
+      --text-muted: #475569;
+      --accent: #1e40af;
+      --accent-strong: #0f172a;
+      --accent-contrast: #ffffff;
+      --border: rgba(30, 41, 59, 0.22);
+      --border-strong: rgba(30, 64, 175, 0.6);
+      --danger: #dc2626;
+    }
+
+    html[data-theme="xam-than"] {
+      --bg-grad: linear-gradient(135deg, #101318 0%, #262d38 45%, #171b22 80%, #090b0e 100%);
+      --surface: rgba(24, 28, 36, 0.92);
+      --surface-elev: rgba(38, 44, 56, 0.96);
+      --text: #f1f5f9;
+      --text-muted: #b0bccb;
+      --accent: #cbd5e1;
+      --accent-strong: #ffffff;
+      --accent-contrast: #0f172a;
+      --border: rgba(203, 213, 225, 0.28);
+      --border-strong: rgba(255, 255, 255, 0.75);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background-color: #0b0706;
+      background-image: var(--bg-overlay), var(--bg-grad);
+      background-attachment: fixed;
+    }
+
+    .portal-outer {
+      width: 100%;
+      padding: 14px 10px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .portal-shell {
+      width: 100%;
+      max-width: var(--frame-max-w);
+      transform: scale(var(--frame-scale));
+      transform-origin: top center;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .portal-shell.mode-16-9-boxed,
+    .portal-shell.mode-16-9-wide {
+      border-radius: 22px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-glass);
+      padding: 14px;
+    }
+
+    .g-card, .pack-box {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .g-card-elev {
+      background-color: var(--surface-elev);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .g-accent-text { color: var(--accent-strong); }
+    .g-muted { color: var(--text-muted); }
+
+    .g-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-glass);
+      color: var(--accent-strong);
+      border: 1px solid var(--border);
+    }
+
+    button, a {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: var(--accent-contrast);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-soft {
+      background: var(--surface-elev);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-soft.is-active {
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: var(--accent-contrast);
+      border-color: var(--border-strong);
+    }
+
+    .g-input {
+      width: 100%;
+      background: var(--surface-glass);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+    }
+
+    .flex-row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-games {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .sq-tile {
+      background: var(--surface-elev);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sq-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #140b06;
+      padding: 0;
+    }
+
+    .sq-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .num-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: var(--accent-strong);
+      color: var(--accent-contrast);
+      font-weight: 900;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .img-code-pill {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-family: monospace;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .embed-box-16-9 {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 240px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: #07080a;
+    }
+
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    #toastBox {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    #toastBox.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div id="toastBox" class="g-card-elev g-accent-text" style="font-weight:800;font-size:13px;"></div>
+
+  <div class="portal-outer">
+    <div id="portalShell" class="portal-shell">
+      <header class="g-card">
+        <div class="flex-row-wrap" style="justify-content:space-between;align-items:flex-start;">
+          <div style="max-width:660px;">
+            <div class="g-badge">⚔ ANH HÙNG TRẢM · ĐÁNH SỐ 1 → N &amp; ẢNH n1.png → nN.png</div>
+            <h1 class="g-accent-text" style="margin:8px 0 4px;font-size:clamp(24px,4vw,40px);font-weight:900;">ANH HÙNG TRẢM</h1>
+            <p class="g-muted" style="margin:0;font-size:13px;">
+              Mỗi game đánh số từ <strong>1 đến N</strong>, đồng bộ đường dẫn ảnh <code>./assets/n1.png</code>, <code>./assets/n2.png</code>...
+            </p>
+          </div>
+
+          <div class="flex-row-wrap">
+            <button id="cycleGradientBtn" type="button" class="btn-soft">🌈 <span id="currentThemeBtnLabel">Gradient: Vàng Kim</span></button>
+            <button id="cycleFrame169Btn" type="button" class="btn-soft">🖥 <span id="currentFrameBtnLabel">Khung: Đáp Ứng</span></button>
+            <button id="openAdminBtn" type="button" class="btn-accent">🔐 <span id="adminStatusBtnLabel">Quản Trị (Khóa)</span></button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="g-card-elev flex-row-wrap" style="justify-content:space-between;">
+            <label for="maxWidthRange" class="g-accent-text" style="font-size:12px;font-weight:700;">Chiều ngang tối đa:</label>
+            <input id="maxWidthRange" type="range" min="640" max="1600" step="20" value="1180" style="flex:1;min-width:120px;">
+            <span id="maxWidthValue" class="g-muted" style="font-family:monospace;font-size:12px;">1180px</span>
+          </div>
+          <div class="g-card-elev flex-row-wrap" style="justify-content:space-between;">
+            <label for="frameScaleRange" class="g-accent-text" style="font-size:12px;font-weight:700;">Tỷ lệ phóng khung:</label>
+            <input id="frameScaleRange" type="range" min="0.8" max="1.15" step="0.05" value="1" style="flex:1;min-width:120px;">
+            <span id="frameScaleValue" class="g-muted" style="font-family:monospace;font-size:12px;">100%</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="embedSection" class="hidden g-card">
+        <div class="flex-row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+          <div>
+            <div class="g-muted" style="font-size:11px;font-weight:700;">KHUNG CHƠI GAME</div>
+            <h2 id="embedTitle" class="g-accent-text" style="margin:2px 0;font-size:18px;">Đang mở...</h2>
+            <div id="embedUrl" class="g-muted" style="font-size:12px;font-family:monospace;"></div>
+          </div>
+          <div class="flex-row-wrap">
+            <a id="embedExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-soft">↗ Mở tab mới</a>
+            <button id="closeEmbedBtn" type="button" class="btn-accent">✕ Đóng</button>
+          </div>
+        </div>
+        <iframe id="embedIframe" title="Khung chơi game" class="embed-box-16-9"></iframe>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:12px;">
+        <div class="flex-row-wrap" style="justify-content:space-between;">
+          <div class="flex-row-wrap">
+            <h2 class="g-accent-text" style="margin:0;font-size:20px;">Các Mục Gói Vuông (1 → N)</h2>
+            <span id="totalGamesBadge" class="g-badge">0 game</span>
+          </div>
+          <div id="packFilterChips" class="flex-row-wrap"></div>
+        </div>
+        <div id="packsRenderArea" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </section>
+
+      <section class="g-card" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="flex-row-wrap" style="justify-content:space-between;">
+          <div>
+            <h2 class="g-accent-text" style="margin:0;font-size:18px;">🔗 Kho Địa Chỉ Game &amp; Ảnh Đồng Bộ (1 → N)</h2>
+            <p class="g-muted" style="margin:4px 0 0;font-size:12px;">Lưu đường dẫn game và gán nhanh theo số thứ tự.</p>
+          </div>
+          <span id="vaultCountBadge" class="g-badge">0 địa chỉ</span>
+        </div>
+
+        <form id="vaultForm" class="g-card-elev grid-2">
+          <input type="hidden" id="vaultEditId">
+          <div>
+            <label for="vaultLabelInput" class="g-accent-text" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Tên địa chỉ *</label>
+            <input id="vaultLabelInput" type="text" required placeholder="VD: Giao Ước Linh Hồn" class="g-input">
+          </div>
+          <div>
+            <label for="vaultUrlInput" class="g-accent-text" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Địa chỉ / Đường dẫn *</label>
+            <input id="vaultUrlInput" type="text" required placeholder="VD: ./giao-uoc-linh-hon/index.html" class="g-input">
+          </div>
+          <div class="flex-row-wrap" style="grid-column:1/-1;">
+            <button type="submit" id="vaultSaveBtn" class="btn-accent">＋ Lưu địa chỉ</button>
+            <button type="button" id="vaultCancelEditBtn" class="hidden btn-soft">Hủy</button>
+          </div>
+        </form>
+
+        <div id="vaultListArea" class="grid-2"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="g-card modal-panel" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="flex-row-wrap" style="justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;">
+        <div>
+          <h2 class="g-accent-text" style="margin:0;font-size:20px;">🔐 Quản Trị (1 → N &amp; n1.png → nN.png)</h2>
+          <p class="g-muted" style="margin:4px 0 0;font-size:12px;">Mật khẩu mặc định: <strong>1234</strong></p>
+        </div>
+        <button id="closeAdminModalBtn" type="button" class="btn-soft">✕</button>
+      </div>
+
+      <div id="adminLoginPanel" class="g-card-elev" style="display:flex;flex-direction:column;gap:10px;">
+        <label for="adminPassInput" class="g-accent-text" style="font-size:13px;font-weight:700;">Nhập mật khẩu quản trị</label>
+        <div class="flex-row-wrap">
+          <input id="adminPassInput" type="password" placeholder="Mặc định: 1234" class="g-input" style="flex:1;min-width:180px;">
+          <button id="unlockAdminBtn" type="button" class="btn-accent">🔓 Mở khóa</button>
+        </div>
+      </div>
+
+      <div id="adminWorkspace" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="g-card-elev flex-row-wrap" style="justify-content:space-between;">
+          <span class="g-accent-text" style="font-size:12px;font-weight:800;">✔ Đã mở khóa Quản Trị</span>
+          <div class="flex-row-wrap">
+            <button id="syncAllNumberingBtn" type="button" class="btn-accent">🔄 Đồng bộ n1.png → nN.png</button>
+            <button id="lockAdminBtn" type="button" class="btn-soft">🔒 Khóa lại</button>
+          </div>
+        </div>
+
+        <div class="g-card-elev" style="display:flex;flex-direction:column;gap:8px;">
+          <strong class="g-accent-text" style="font-size:12px;">🌈 Đổi màu Gradient</strong>
+          <div id="adminGradientSwatches" class="flex-row-wrap">
+            <button type="button" data-theme="vang-kim" class="btn-soft">Vàng Kim</button>
+            <button type="button" data-theme="do-huyet" class="btn-soft">Đỏ Huyết</button>
+            <button type="button" data-theme="xanh-ngoc-la" class="btn-soft">Xanh Ngọc</button>
+            <button type="button" data-theme="cam-ruc" class="btn-soft">Cam Rực</button>
+            <button type="button" data-theme="hong-tim" class="btn-soft">Hồng Tím</button>
+            <button type="button" data-theme="trang-bac" class="btn-soft">Trắng Bạc</button>
+            <button type="button" data-theme="xam-than" class="btn-soft">Xám Than</button>
+          </div>
+          <label class="flex-row-wrap" style="font-size:12px;margin-top:4px;">
+            <input id="adminEmbedToggleCheck" type="checkbox">
+            <span>Mở game trong khung nhúng (bỏ chọn để mở thẳng link)</span>
+          </label>
+        </div>
+
+        <div class="g-card-elev" style="display:flex;flex-direction:column;gap:8px;">
+          <strong class="g-accent-text" style="font-size:12px;">▣ Tạo / Đổi tên Mục Gói Vuông (Mục 1 → N)</strong>
+          <div class="flex-row-wrap">
+            <input id="newPackNameInput" type="text" placeholder="Tên mục mới..." class="g-input" style="flex:1;min-width:180px;">
+            <button id="addPackBtn" type="button" class="btn-accent">＋ Thêm mục</button>
+          </div>
+          <div id="adminPackList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div class="g-card-elev" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="flex-row-wrap" style="justify-content:space-between;">
+            <strong id="adminGameFormTitle" class="g-accent-text" style="font-size:12px;">🎮 Thêm / Sửa Game</strong>
+            <button id="adminNewGameBtn" type="button" class="btn-soft">Tạo mới</button>
+          </div>
+
+          <form id="adminGameForm" style="display:flex;flex-direction:column;gap:10px;">
+            <input type="hidden" id="adminGameEditId">
+            <div class="grid-2">
+              <div>
+                <label for="adminGameOrder" class="g-accent-text" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Số thứ tự (1 → N)</label>
+                <input id="adminGameOrder" type="number" min="1" step="1" required class="g-input">
+              </div>
+              <div>
+                <label for="adminGameTitle" class="g-accent-text" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Tên game *</label>
+                <input id="adminGameTitle" type="text" required placeholder="VD: Giao Ước Linh Hồn" class="g-input">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="adminGamePack" class="g-accent-text" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Mục gói vuông</label>
+                <select id="adminGamePack" class="g-input"></select>
+              </div>
+              <div>
+                <label for="adminPickFromVaultSelect" class="g-accent-text" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Chọn từ Kho Địa Chỉ</label>
+                <select id="adminPickFromVaultSelect" class="g-input"></select>
+              </div>
+            </div>
+
+            <div>
+              <label for="adminGameUrl" class="g-accent-text" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Địa chỉ / Link game *</label>
+              <input id="adminGameUrl" type="text" required placeholder="./giao-uoc-linh-hon/index.html" class="g-input">
+            </div>
+
+            <div>
+              <div class="flex-row-wrap" style="justify-content:space-between;margin-bottom:4px;">
+                <label for="adminGameCover" class="g-accent-text" style="font-size:12px;font-weight:700;">
+                  Ảnh bìa (<span id="adminCoverHintBadge">./assets/n1.png</span>)
+                </label>
+                <button type="button" id="applyAutoNumberCoverBtn" class="btn-soft">⚡ Điền ./assets/n<span id="applyAutoNumberSpan">1</span>.png</button>
+              </div>
+              <div class="flex-row-wrap">
+                <input id="adminGameCover" type="text" class="g-input" style="flex:1;min-width:180px;">
+                <label class="btn-soft">
+                  🖼 Tải ảnh số <span id="uploadNumberSpan">1</span>
+                  <input id="adminGameCoverFile" type="file" accept="image/*" class="hidden">
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="adminGameDesc" class="g-accent-text" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Mô tả ngắn</label>
+              <input id="adminGameDesc" type="text" class="g-input">
+            </div>
+
+            <div class="flex-row-wrap" style="justify-content:space-between;">
+              <button id="restoreDefaultAllBtn" type="button" class="btn-soft">↺ Khôi phục mẫu (1 → 4)</button>
+              <button type="submit" class="btn-accent">💾 Lưu game</button>
+            </div>
+          </form>
+
+          <div id="adminGamesManageList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div class="g-card-elev" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="flex-row-wrap" style="justify-content:space-between;">
+            <strong class="g-accent-text" style="font-size:12px;">📋 Danh sách file ảnh thư mục assets/ (1 → N)</strong>
+            <button id="copyImageChecklistBtn" type="button" class="btn-soft">📋 Sao chép</button>
+          </div>
+          <div id="imageManifestList" class="grid-2" style="font-size:12px;"></div>
+        </div>
+
+        <div class="g-card-elev" style="display:flex;flex-direction:column;gap:8px;">
+          <strong class="g-accent-text" style="font-size:12px;">📦 Xuất / Nhập JSON &amp; HTML Tĩnh</strong>
+          <div class="flex-row-wrap">
+            <button id="exportJsonFileBtn" type="button" class="btn-accent">⬇ Tải JSON</button>
+            <button id="importJsonTextBtn" type="button" class="btn-soft">⬆ Nhập JSON</button>
+            <button id="copyJsonTextBtn" type="button" class="btn-soft">📋 Chép JSON</button>
+            <button id="copyStaticHtmlBtn" type="button" class="btn-soft">📄 Chép HTML tĩnh</button>
+          </div>
+          <textarea id="adminJsonArea" rows="5" class="g-input" style="font-family:monospace;font-size:12px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const KEYS = {
+        theme: "aht_seq_theme_v3",
+        frame: "aht_seq_frame_v3",
+        packs: "aht_seq_packs_v3",
+        games: "aht_seq_games_v3",
+        vault: "aht_seq_vault_v3",
+        pass: "aht_seq_pass_v3"
+      };
+
+      const THEMES = {
+        "vang-kim": "Vàng Kim",
+        "do-huyet": "Đỏ Huyết",
+        "xanh-ngoc-la": "Xanh Ngọc",
+        "cam-ruc": "Cam Rực",
+        "hong-tim": "Hồng Tím",
+        "trang-bac": "Trắng Bạc",
+        "xam-than": "Xám Than"
+      };
+      const THEME_KEYS = Object.keys(THEMES);
+      const FRAME_MODES = ["responsive", "16-9-boxed", "16-9-wide"];
+
+      const DEFAULT_PACKS = ["Giao Ước Linh Hồn", "Lệnh Quân Kỳ", "Liên Minh Tất Sát", "Cổ Tích Khăn Đỏ"];
+
+      const DEFAULT_GAMES = [
+        { id: "g1", order: 1, title: "Giao Ước Linh Hồn", pack: "Giao Ước Linh Hồn", url: "./giao-uoc-linh-hon/index.html", cover: "./assets/n1.png", desc: "Mục số 1 · Ảnh n1.png" },
+        { id: "g2", order: 2, title: "Lệnh Quân Kỳ", pack: "Lệnh Quân Kỳ", url: "./lenh-quan-ky/index.html", cover: "./assets/n2.png", desc: "Mục số 2 · Ảnh n2.png" },
+        { id: "g3", order: 3, title: "Liên Minh Tất Sát", pack: "Liên Minh Tất Sát", url: "./lien-minh-tat-sat/index.html", cover: "./assets/n3.png", desc: "Mục số 3 · Ảnh n3.png" },
+        { id: "g4", order: 4, title: "Cổ Tích Khăn Đỏ", pack: "Cổ Tích Khăn Đỏ", url: "./co-tich-khan-do/index.html", cover: "./assets/n4.png", desc: "Mục số 4 · Ảnh n4.png" }
+      ];
+
+      const DEFAULT_VAULT = [
+        { id: "v1", order: 1, label: "Giao Ước Linh Hồn (#1 · n1.png)", url: "./giao-uoc-linh-hon/index.html" },
+        { id: "v2", order: 2, label: "Lệnh Quân Kỳ (#2 · n2.png)", url: "./lenh-quan-ky/index.html" },
+        { id: "v3", order: 3, label: "Liên Minh Tất Sát (#3 · n3.png)", url: "./lien-minh-tat-sat/index.html" },
+        { id: "v4", order: 4, label: "Cổ Tích Khăn Đỏ (#4 · n4.png)", url: "./co-tich-khan-do/index.html" }
+      ];
+
+      let state = {
+        theme: "vang-kim",
+        frame: { mode: "responsive", maxWidth: 1180, scale: 1, embedIn169: true },
+        packs: DEFAULT_PACKS.slice(),
+        games: DEFAULT_GAMES.map((x) => Object.assign({}, x)),
+        vault: DEFAULT_VAULT.map((x) => Object.assign({}, x)),
+        activePackFilter: "all",
+        adminUnlocked: false
+      };
+
+      let toastTimer = null;
+      const $ = (s) => document.querySelector(s);
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function uid(p) {
+        return `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      }
+
+      function coverByOrder(n) {
+        return `./assets/n${Math.max(1, Math.floor(Number(n) || 1))}.png`;
+      }
+
+      function cleanPackName(name) {
+        return String(name || "").replace(/^\s*(?:mục\s*)?#?\d+\s*[\.\:\-\)]\s*/i, "").trim();
+      }
+
+      function toast(msg) {
+        const el = $("#toastBox");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function fallbackSvgDataUri(num, title) {
+        const n = Math.max(1, Math.floor(Number(num) || 1));
+        const t = String(title || "GAME").slice(0, 16).replace(/[<>&"]/g, "");
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="#2b1206"/><text x="150" y="130" fill="#ffe68c" font-size="28" font-family="sans-serif" font-weight="bold" text-anchor="middle">#${n} · n${n}.png</text><text x="150" y="175" fill="#e2c282" font-size="18" font-family="sans-serif" text-anchor="middle">${t}</text></svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      function copyText(text, msg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        ta.remove();
+        if (ok) toast(msg);
+        else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => toast("Không thể sao chép"));
+      }
+
+      function reindexAll(forceCover) {
+        state.games.sort((a, b) => (Number(a.order) || 9999) - (Number(b.order) || 9999));
+        state.games.forEach((g, idx) => {
+          const seq = idx + 1;
+          g.order = seq;
+          const cur = String(g.cover || "").trim();
+          if (forceCover || !cur || /^\.?\/?assets\/n\d+\.(png|jpg|jpeg|webp)$/i.test(cur)) {
+            g.cover = coverByOrder(seq);
+          }
+        });
+        state.vault.forEach((v, idx) => { v.order = idx + 1; });
+      }
+
+      function readJson(k) {
+        try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; }
+      }
+
+      function writeJson(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+      }
+
+      function loadState() {
+        const th = localStorage.getItem(KEYS.theme);
+        if (th && THEMES[th]) state.theme = th;
+
+        const fr = readJson(KEYS.frame);
+        if (fr && typeof fr === "object") state.frame = Object.assign({}, state.frame, fr);
+
+        const pk = readJson(KEYS.packs);
+        if (Array.isArray(pk) && pk.length) state.packs = pk.map(cleanPackName).filter(Boolean);
+
+        const gm = readJson(KEYS.games);
+        if (Array.isArray(gm) && gm.length) {
+          state.games = gm.map((g, i) => ({
+            id: String(g.id || uid("g")),
+            order: Math.max(1, Math.floor(Number(g.order) || (i + 1))),
+            title: String(g.title || "Game").trim(),
+            pack: cleanPackName(g.pack) || state.packs[0] || DEFAULT_PACKS[0],
+            url: String(g.url || "#").trim(),
+            cover: String(g.cover || coverByOrder(i + 1)).trim(),
+            desc: String(g.desc || "").trim()
+          }));
+        }
+
+        const vl = readJson(KEYS.vault);
+        if (Array.isArray(vl) && vl.length) {
+          state.vault = vl.map((v, i) => ({
+            id: String(v.id || uid("v")),
+            order: i + 1,
+            label: String(v.label || v.url || "").trim(),
+            url: String(v.url || "#").trim()
+          }));
+        }
+
+        state.games.forEach((g) => {
+          if (g.pack && !state.packs.includes(g.pack)) state.packs.push(g.pack);
+        });
+        reindexAll(false);
+      }
+
+      function applyTheme(key, notify) {
+        state.theme = THEMES[key] ? key : "vang-kim";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        writeJson(KEYS.theme, state.theme);
+        $("#currentThemeBtnLabel").textContent = `Gradient: ${THEMES[state.theme]}`;
+        document.querySelectorAll("#adminGradientSwatches button").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.theme === state.theme);
+        });
+        if (notify) toast(`Đổi màu: ${THEMES[state.theme]}`);
+      }
+
+      function applyFrame(notify) {
+        const shell = $("#portalShell");
+        shell.classList.remove("mode-16-9-boxed", "mode-16-9-wide");
+        if (state.frame.mode === "16-9-boxed") shell.classList.add("mode-16-9-boxed");
+        if (state.frame.mode === "16-9-wide") shell.classList.add("mode-16-9-wide");
+        shell.style.setProperty("--frame-max-w", `${state.frame.maxWidth}px`);
+        shell.style.setProperty("--frame-scale", String(state.frame.scale));
+
+        $("#currentFrameBtnLabel").textContent =
+          state.frame.mode === "16-9-boxed" ? "Khung: 16:9 Chuẩn" :
+          state.frame.mode === "16-9-wide" ? "Khung: 16:9 Tràn" : "Khung: Đáp Ứng";
+
+        $("#maxWidthRange").value = String(state.frame.maxWidth);
+        $("#maxWidthValue").textContent = `${state.frame.maxWidth}px`;
+        $("#frameScaleRange").value = String(state.frame.scale);
+        $("#frameScaleValue").textContent = `${Math.round(state.frame.scale * 100)}%`;
+        $("#adminEmbedToggleCheck").checked = !!state.frame.embedIn169;
+
+        writeJson(KEYS.frame, state.frame);
+        if (notify) toast("Đã cập nhật khung");
+      }
+
+      function openGame(g) {
+        if (!g || !g.url) return;
+        if (!state.frame.embedIn169) {
+          window.open(g.url, "_blank", "noopener,noreferrer");
+          return;
+        }
+        $("#embedSection").classList.remove("hidden");
+        $("#embedTitle").textContent = `#${g.order || ""} ${g.title}`;
+        $("#embedUrl").textContent = `${g.url} · ${g.cover || coverByOrder(g.order || 1)}`;
+        $("#embedExternalLink").href = g.url;
+        $("#embedIframe").src = g.url;
+        toast(`Đang mở ${g.title}`);
+      }
+
+      function renderPacks() {
+        const chips = [`<button type="button" data-filter="all" class="${state.activePackFilter === "all" ? "btn-accent" : "btn-soft"}">Tất cả (${state.packs.length})</button>`];
+        state.packs.forEach((p, i) => {
+          const cnt = state.games.filter((g) => g.pack === p).length;
+          chips.push(`<button type="button" data-filter="${esc(p)}" class="${state.activePackFilter === p ? "btn-accent" : "btn-soft"}">Mục ${i + 1}: ${esc(p)} (${cnt})</button>`);
+        });
+        $("#packFilterChips").innerHTML = chips.join("");
+
+        const list = state.packs
+          .map((name, i) => ({ name, num: i + 1 }))
+          .filter((x) => state.activePackFilter === "all" || x.name === state.activePackFilter);
+
+        const shownGames = list.reduce((acc, x) => acc + state.games.filter((g) => g.pack === x.name).length, 0);
+        $("#totalGamesBadge").textContent = `${shownGames} / ${state.games.length} game (1 → ${state.games.length})`;
+
+        $("#packsRenderArea").innerHTML = list.map((packObj) => {
+          const items = state.games.filter((g) => g.pack === packObj.name);
+          const tiles = items.length ? items.map((g) => {
+            const seq = g.order;
+            const imgSrc = esc(g.cover || coverByOrder(seq));
+            const fb = esc(fallbackSvgDataUri(seq, g.title));
+            return `
+              <article class="sq-tile">
+                <button type="button" data-play="${esc(g.id)}" class="sq-thumb">
+                  <span class="num-pill">Số ${seq}</span>
+                  <span class="img-code-pill">n${seq}.png</span>
+                  <img src="${imgSrc}" alt="${esc(g.title)}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${fb}';}">
+                </button>
+                <div class="g-accent-text" style="font-weight:800;font-size:14px;">${seq}. ${esc(g.title)}</div>
+                <div class="g-muted" style="font-size:11px;word-break:break-all;">${esc(g.url)}</div>
+                <button type="button" data-play="${esc(g.id)}" class="btn-accent" style="margin-top:auto;width:100%;">▶ Chơi #${seq}</button>
+              </article>
+            `;
+          }).join("") : `<div class="g-card-elev g-muted" style="font-size:12px;">Chưa có game trong Mục ${packObj.num}.</div>`;
+
+          return `
+            <section class="pack-box">
+              <div class="flex-row-wrap" style="justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:12px;">
+                <h3 class="g-accent-text" style="margin:0;font-size:17px;">Mục ${packObj.num}: ${esc(packObj.name)}</h3>
+                <span class="g-badge">${items.length} ô</span>
+              </div>
+              <div class="grid-games">${tiles}</div>
+            </section>
+          `;
+        }).join("");
+      }
+
+      function renderVault() {
+        $("#vaultCountBadge").textContent = `${state.vault.length} địa chỉ`;
+        const gameOpts = state.games.map((g) => `<option value="${esc(g.id)}">#${g.order} ${esc(g.title)}</option>`).join("");
+        $("#vaultListArea").innerHTML = state.vault.map((v, i) => {
+          const seq = i + 1;
+          return `
+            <div class="g-card-elev" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="flex-row-wrap" style="justify-content:space-between;align-items:flex-start;">
+                <div>
+                  <div class="g-accent-text" style="font-weight:800;font-size:13px;">Số ${seq}: ${esc(v.label)}</div>
+                  <div class="g-muted" style="font-size:12px;font-family:monospace;word-break:break-all;">${esc(v.url)}</div>
+                  <div style="font-size:11px;font-family:monospace;">Ảnh: ./assets/n${seq}.png</div>
+                </div>
+                <button type="button" data-v-open="${esc(v.id)}" class="btn-accent">▶ Mở #${seq}</button>
+              </div>
+              <div class="flex-row-wrap">
+                <button type="button" data-v-copy="${esc(v.id)}" class="btn-soft">📋 Chép</button>
+                <button type="button" data-v-edit="${esc(v.id)}" class="btn-soft">✎ Sửa</button>
+                <button type="button" data-v-del="${esc(v.id)}" class="btn-soft" style="color:var(--danger);">✕ Xóa</button>
+                ${state.games.length ? `
+                  <select data-v-sel="${esc(v.id)}" class="g-input" style="width:auto;padding:6px 8px;font-size:12px;">${gameOpts}</select>
+                  <button type="button" data-v-assign="${esc(v.id)}" class="btn-soft">Gán</button>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function syncAdmin() {
+        $("#adminStatusBtnLabel").textContent = state.adminUnlocked ? "Quản Trị (Đã mở)" : "Quản Trị (Khóa)";
+        $("#adminLoginPanel").classList.toggle("hidden", state.adminUnlocked);
+        $("#adminWorkspace").classList.toggle("hidden", !state.adminUnlocked);
+        if (!state.adminUnlocked) return;
+
+        applyTheme(state.theme, false);
+        applyFrame(false);
+
+        $("#adminGamePack").innerHTML = state.packs.map((p, i) => `<option value="${esc(p)}">Mục ${i + 1}: ${esc(p)}</option>`).join("");
+        $("#adminPickFromVaultSelect").innerHTML = `<option value="">-- Chọn từ Kho Địa Chỉ --</option>` +
+          state.vault.map((v, i) => `<option value="${esc(v.url)}">Số ${i + 1}: ${esc(v.label)}</option>`).join("");
+
+        $("#adminPackList").innerHTML = state.packs.map((p, i) => `
+          <div class="g-card-elev flex-row-wrap">
+            <span class="g-badge">Mục ${i + 1}</span>
+            <input type="text" data-p-inp="${i}" value="${esc(p)}" class="g-input" style="flex:1;min-width:140px;">
+            <button type="button" data-p-save="${i}" class="btn-soft">Đổi tên</button>
+            <button type="button" data-p-del="${i}" class="btn-soft" style="color:var(--danger);">Xóa</button>
+          </div>
+        `).join("");
+
+        $("#adminGamesManageList").innerHTML = state.games.map((g) => `
+          <div class="g-card-elev flex-row-wrap" style="justify-content:space-between;">
+            <div>
+              <strong class="g-accent-text">#${g.order} ${esc(g.title)}</strong>
+              <span class="g-muted" style="font-size:12px;">[${esc(g.pack)} · n${g.order}.png]</span>
+              <div class="g-muted" style="font-size:11px;font-family:monospace;">${esc(g.url)}</div>
+            </div>
+            <div class="flex-row-wrap">
+              <button type="button" data-g-up="${esc(g.id)}" class="btn-soft">↑</button>
+              <button type="button" data-g-dn="${esc(g.id)}" class="btn-soft">↓</button>
+              <button type="button" data-g-ed="${esc(g.id)}" class="btn-soft">Sửa</button>
+              <button type="button" data-g-dl="${esc(g.id)}" class="btn-soft" style="color:var(--danger);">Xóa</button>
+            </div>
+          </div>
+        `).join("");
+
+        $("#imageManifestList").innerHTML = state.games.map((g) => `
+          <div class="g-card-elev flex-row-wrap" style="justify-content:space-between;">
+            <span><strong>Số ${g.order}:</strong> ${esc(g.title)}</span>
+            <code>n${g.order}.png</code>
+          </div>
+        `).join("");
+
+        if (!$("#adminGameEditId").value) {
+          const nextN = state.games.length + 1;
+          $("#adminGameOrder").value = String(nextN);
+          $("#adminGameCover").value = coverByOrder(nextN);
+          $("#adminCoverHintBadge").textContent = coverByOrder(nextN);
+          $("#applyAutoNumberSpan").textContent = String(nextN);
+          $("#uploadNumberSpan").textContent = String(nextN);
+        }
+
+        $("#adminJsonArea").value = JSON.stringify(state.games, null, 2);
+      }
+
+      function saveAndRefresh() {
+        reindexAll(false);
+        writeJson(KEYS.games, state.games);
+        writeJson(KEYS.packs, state.packs);
+        writeJson(KEYS.vault, state.vault);
+        renderPacks();
+        renderVault();
+        syncAdmin();
+      }
+
+      function resetGameForm() {
+        const nextN = state.games.length + 1;
+        $("#adminGameEditId").value = "";
+        $("#adminGameFormTitle").textContent = `🎮 Thêm Game Mới (Số #${nextN} · n${nextN}.png)`;
+        $("#adminGameForm").reset();
+        $("#adminGameOrder").value = String(nextN);
+        $("#adminGameCover").value = coverByOrder(nextN);
+        $("#adminCoverHintBadge").textContent = coverByOrder(nextN);
+        $("#applyAutoNumberSpan").textContent = String(nextN);
+        $("#uploadNumberSpan").textContent = String(nextN);
+      }
+
+      function bind() {
+        $("#cycleGradientBtn").addEventListener("click", () => {
+          applyTheme(THEME_KEYS[(THEME_KEYS.indexOf(state.theme) + 1) % THEME_KEYS.length], true);
+        });
+
+        $("#cycleFrame169Btn").addEventListener("click", () => {
+          state.frame.mode = FRAME_MODES[(FRAME_MODES.indexOf(state.frame.mode) + 1) % FRAME_MODES.length];
+          applyFrame(true);
+        });
+
+        $("#maxWidthRange").addEventListener("input", (e) => {
+          state.frame.maxWidth = Number(e.target.value) || 1180;
+          applyFrame(false);
+        });
+
+        $("#frameScaleRange").addEventListener("input", (e) => {
+          state.frame.scale = Number(e.target.value) || 1;
+          applyFrame(false);
+        });
+
+        $("#closeEmbedBtn").addEventListener("click", () => {
+          $("#embedIframe").src = "about:blank";
+          $("#embedSection").classList.add("hidden");
+        });
+
+        $("#packFilterChips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-filter]");
+          if (!btn) return;
+          state.activePackFilter = btn.dataset.filter;
+          renderPacks();
+        });
+
+        $("#packsRenderArea").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-play]");
+          if (!btn) return;
+          const g = state.games.find((x) => x.id === btn.dataset.play);
+          if (g) openGame(g);
+        });
+
+        $("#vaultForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const id = $("#vaultEditId").value.trim();
+          const label = $("#vaultLabelInput").value.trim();
+          const url = $("#vaultUrlInput").value.trim();
+          if (!label || !url) return;
+          if (id) {
+            const idx = state.vault.findIndex((x) => x.id === id);
+            if (idx !== -1) state.vault[idx] = Object.assign({}, state.vault[idx], { label, url });
+          } else {
+            state.vault.push({ id: uid("v"), order: state.vault.length + 1, label, url });
+          }
+          $("#vaultEditId").value = "";
+          $("#vaultSaveBtn").textContent = "＋ Lưu địa chỉ";
+          $("#vaultCancelEditBtn").classList.add("hidden");
+          $("#vaultForm").reset();
+          saveAndRefresh();
+          toast("Đã lưu địa chỉ");
+        });
+
+        $("#vaultCancelEditBtn").addEventListener("click", () => {
+          $("#vaultEditId").value = "";
+          $("#vaultSaveBtn").textContent = "＋ Lưu địa chỉ";
+          $("#vaultCancelEditBtn").classList.add("hidden");
+          $("#vaultForm").reset();
+        });
+
+        $("#vaultListArea").addEventListener("click", (e) => {
+          const openB = e.target.closest("[data-v-open]");
+          if (openB) {
+            const v = state.vault.find((x) => x.id === openB.dataset.vOpen);
+            if (v) openGame({ order: v.order, title: v.label, url: v.url, cover: coverByOrder(v.order) });
+            return;
+          }
+          const copyB = e.target.closest("[data-v-copy]");
+          if (copyB) {
+            const v = state.vault.find((x) => x.id === copyB.dataset.vCopy);
+            if (v) copyText(v.url, `Đã chép link số ${v.order}`);
+            return;
+          }
+          const editB = e.target.closest("[data-v-edit]");
+          if (editB) {
+            const v = state.vault.find((x) => x.id === editB.dataset.vEdit);
+            if (v) {
+              $("#vaultEditId").value = v.id;
+              $("#vaultLabelInput").value = v.label;
+              $("#vaultUrlInput").value = v.url;
+              $("#vaultSaveBtn").textContent = "💾 Cập nhật";
+              $("#vaultCancelEditBtn").classList.remove("hidden");
+            }
+            return;
+          }
+          const delB = e.target.closest("[data-v-del]");
+          if (delB) {
+            state.vault = state.vault.filter((x) => x.id !== delB.dataset.vDel);
+            saveAndRefresh();
+            toast("Đã xóa địa chỉ");
+            return;
+          }
+          const assB = e.target.closest("[data-v-assign]");
+          if (assB) {
+            const vid = assB.dataset.vAssign;
+            const v = state.vault.find((x) => x.id === vid);
+            const gid = $(`[data-v-sel="${vid}"]`).value;
+            const g = state.games.find((x) => x.id === gid);
+            if (v && g) {
+              g.url = v.url;
+              saveAndRefresh();
+              toast(`Đã gán cho #${g.order} ${g.title}`);
+            }
+          }
+        });
+
+        $("#openAdminBtn").addEventListener("click", () => {
+          syncAdmin();
+          $("#adminModal").classList.remove("hidden");
+          if (!state.adminUnlocked) setTimeout(() => $("#adminPassInput").focus(), 30);
+        });
+
+        $("#closeAdminModalBtn").addEventListener("click", () => $("#adminModal").classList.add("hidden"));
+        $("#adminModal").addEventListener("click", (e) => {
+          if (e.target === $("#adminModal")) $("#adminModal").classList.add("hidden");
+        });
+
+        $("#unlockAdminBtn").addEventListener("click", () => {
+          const pass = localStorage.getItem(KEYS.pass) || "1234";
+          if (($("#adminPassInput").value || "").trim() === pass) {
+            state.adminUnlocked = true;
+            $("#adminPassInput").value = "";
+            syncAdmin();
+            resetGameForm();
+            toast("Đã mở khóa Quản Trị");
+          } else {
+            toast("Sai mật khẩu (mặc định: 1234)");
+          }
+        });
+
+        $("#lockAdminBtn").addEventListener("click", () => {
+          state.adminUnlocked = false;
+          syncAdmin();
+          toast("Đã khóa Quản Trị");
+        });
+
+        $("#syncAllNumberingBtn").addEventListener("click", () => {
+          reindexAll(true);
+          saveAndRefresh();
+          resetGameForm();
+          toast("Đã đồng bộ 1 → N và n1.png → nN.png");
+        });
+
+        $("#adminGradientSwatches").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-theme]");
+          if (b) applyTheme(b.dataset.theme, true);
+        });
+
+        $("#adminEmbedToggleCheck").addEventListener("change", (e) => {
+          state.frame.embedIn169 = !!e.target.checked;
+          applyFrame(true);
+        });
+
+        $("#addPackBtn").addEventListener("click", () => {
+          const name = cleanPackName($("#newPackNameInput").value);
+          if (!name || state.packs.includes(name)) return;
+          state.packs.push(name);
+          $("#newPackNameInput").value = "";
+          saveAndRefresh();
+          toast(`Đã tạo Mục ${state.packs.length}: ${name}`);
+        });
+
+        $("#adminPackList").addEventListener("click", (e) => {
+          const sv = e.target.closest("[data-p-save]");
+          if (sv) {
+            const idx = Number(sv.dataset.pSave);
+            const next = cleanPackName($(`[data-p-inp="${idx}"]`).value);
+            const old = state.packs[idx];
+            if (!next || !old) return;
+            state.packs[idx] = next;
+            state.games.forEach((g) => { if (g.pack === old) g.pack = next; });
+            if (state.activePackFilter === old) state.activePackFilter = next;
+            saveAndRefresh();
+            toast("Đã đổi tên mục");
+            return;
+          }
+          const dl = e.target.closest("[data-p-del]");
+          if (dl) {
+            const idx = Number(dl.dataset.pDel);
+            const old = state.packs[idx];
+            state.packs.splice(idx, 1);
+            const fb = state.packs[0] || "";
+            if (fb) state.games.forEach((g) => { if (g.pack === old) g.pack = fb; });
+            else state.games = state.games.filter((g) => g.pack !== old);
+            if (state.activePackFilter === old) state.activePackFilter = "all";
+            saveAndRefresh();
+            toast("Đã xóa mục");
+          }
+        });
+
+        $("#adminGameOrder").addEventListener("input", (e) => {
+          const n = Math.max(1, Math.floor(Number(e.target.value) || 1));
+          $("#adminCoverHintBadge").textContent = coverByOrder(n);
+          $("#applyAutoNumberSpan").textContent = String(n);
+          $("#uploadNumberSpan").textContent = String(n);
+          const cur = ($("#adminGameCover").value || "").trim();
+          if (!cur || /^\.?\/?assets\/n\d+\.(png|jpg|jpeg|webp)$/i.test(cur)) {
+            $("#adminGameCover").value = coverByOrder(n);
+          }
+        });
+
+        $("#applyAutoNumberCoverBtn").addEventListener("click", () => {
+          const n = Math.max(1, Math.floor(Number($("#adminGameOrder").value) || 1));
+          $("#adminGameCover").value = coverByOrder(n);
+          toast(`Đã điền ./assets/n${n}.png`);
+        });
+
+        $("#adminPickFromVaultSelect").addEventListener("change", (e) => {
+          if (e.target.value) $("#adminGameUrl").value = e.target.value;
+        });
+
+        $("#adminNewGameBtn").addEventListener("click", resetGameForm);
+
+        $("#adminGameCoverFile").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const n = Math.max(1, Math.floor(Number($("#adminGameOrder").value) || 1));
+          const reader = new FileReader();
+          reader.onload = () => {
+            $("#adminGameCover").value = String(reader.result || "");
+            toast(`Đã nạp ảnh cho số ${n} (n${n}.png)`);
+          };
+          reader.readAsDataURL(file);
+        });
+
+        $("#adminGameForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const editId = $("#adminGameEditId").value.trim();
+          const order = Math.max(1, Math.floor(Number($("#adminGameOrder").value) || (state.games.length + 1)));
+          const title = $("#adminGameTitle").value.trim();
+          const pack = cleanPackName($("#adminGamePack").value) || state.packs[0] || DEFAULT_PACKS[0];
+          const url = $("#adminGameUrl").value.trim();
+          const cover = ($("#adminGameCover").value || "").trim() || coverByOrder(order);
+          const desc = $("#adminGameDesc").value.trim();
+          if (!title || !url) return;
+
+          if (!state.packs.includes(pack)) state.packs.push(pack);
+
+          if (editId) {
+            const idx = state.games.findIndex((x) => x.id === editId);
+            if (idx !== -1) {
+              state.games.splice(idx, 1);
+              state.games.splice(Math.min(state.games.length, order - 1), 0, { id: editId, order, title, pack, url, cover, desc });
+            }
+          } else {
+            state.games.splice(Math.min(state.games.length, order - 1), 0, { id: uid("g"), order, title, pack, url, cover, desc });
+          }
+
+          saveAndRefresh();
+          resetGameForm();
+          toast("Đã lưu game");
+        });
+
+        $("#adminGamesManageList").addEventListener("click", (e) => {
+          const up = e.target.closest("[data-g-up]");
+          if (up) {
+            const i = state.games.findIndex((x) => x.id === up.dataset.gUp);
+            if (i > 0) {
+              const [item] = state.games.splice(i, 1);
+              state.games.splice(i - 1, 0, item);
+              saveAndRefresh();
+            }
+            return;
+          }
+          const dn = e.target.closest("[data-g-dn]");
+          if (dn) {
+            const i = state.games.findIndex((x) => x.id === dn.dataset.gDn);
+            if (i !== -1 && i < state.games.length - 1) {
+              const [item] = state.games.splice(i, 1);
+              state.games.splice(i + 1, 0, item);
+              saveAndRefresh();
+            }
+            return;
+          }
+          const ed = e.target.closest("[data-g-ed]");
+          if (ed) {
+            const g = state.games.find((x) => x.id === ed.dataset.gEd);
+            if (g) {
+              $("#adminGameEditId").value = g.id;
+              $("#adminGameFormTitle").textContent = `✎ Sửa #${g.order} ${g.title}`;
+              $("#adminGameOrder").value = String(g.order);
+              $("#adminGameTitle").value = g.title;
+              $("#adminGamePack").value = g.pack;
+              $("#adminGameUrl").value = g.url;
+              $("#adminGameCover").value = g.cover;
+              $("#adminGameDesc").value = g.desc;
+              $("#adminCoverHintBadge").textContent = coverByOrder(g.order);
+              $("#applyAutoNumberSpan").textContent = String(g.order);
+              $("#uploadNumberSpan").textContent = String(g.order);
+            }
+            return;
+          }
+          const dl = e.target.closest("[data-g-dl]");
+          if (dl) {
+            state.games = state.games.filter((x) => x.id !== dl.dataset.gDl);
+            if ($("#adminGameEditId").value === dl.dataset.gDl) resetGameForm();
+            saveAndRefresh();
+            toast("Đã xóa game");
+          }
+        });
+
+        $("#restoreDefaultAllBtn").addEventListener("click", () => {
+          state.packs = DEFAULT_PACKS.slice();
+          state.games = DEFAULT_GAMES.map((x) => Object.assign({}, x));
+          state.vault = DEFAULT_VAULT.map((x) => Object.assign({}, x));
+          state.activePackFilter = "all";
+          saveAndRefresh();
+          resetGameForm();
+          toast("Đã khôi phục mẫu 1 → 4");
+        });
+
+        $("#copyImageChecklistBtn").addEventListener("click", () => {
+          copyText(state.games.map((g) => `Số ${g.order}: ${g.title} -> ./assets/n${g.order}.png`).join("\n"), "Đã chép danh sách ảnh");
+        });
+
+        $("#exportJsonFileBtn").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state.games, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "anh-hung-tram-1-N.json";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 800);
+          toast("Đã tải JSON");
+        });
+
+        $("#importJsonTextBtn").addEventListener("click", () => {
+          try {
+            const arr = JSON.parse($("#adminJsonArea").value);
+            if (!Array.isArray(arr) || !arr.length) return toast("JSON không hợp lệ");
+            state.games = arr.map((g, i) => ({
+              id: String(g.id || uid("g")),
+              order: i + 1,
+              title: String(g.title || "Game").trim(),
+              pack: cleanPackName(g.pack) || state.packs[0] || DEFAULT_PACKS[0],
+              url: String(g.url || "#").trim(),
+              cover: String(g.cover || coverByOrder(i + 1)).trim(),
+              desc: String(g.desc || "").trim()
+            }));
+            state.games.forEach((g) => { if (!state.packs.includes(g.pack)) state.packs.push(g.pack); });
+            saveAndRefresh();
+            toast("Đã nhập JSON");
+          } catch (_) {
+            toast("Lỗi cú pháp JSON");
+          }
+        });
+
+        $("#copyJsonTextBtn").addEventListener("click", () => {
+          copyText(JSON.stringify(state.games, null, 2), "Đã chép JSON");
+        });
+
+        $("#copyStaticHtmlBtn").addEventListener("click", () => {
+          copyText("<!DOCTYPE html>\n" + document.documentElement.outerHTML, "Đã chép mã HTML tĩnh");
+        });
+      }
+
+      loadState();
+      applyTheme(state.theme, false);
+      applyFrame(false);
+      bind();
+      renderPacks();
+      renderVault();
+      syncAdmin();
+    })();
+  </script>
+</body>
+</html>
