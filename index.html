@@ -597,17 +597,20 @@
       const THEME_KEYS = Object.keys(THEMES);
       const FRAME_MODES = ["responsive", "16-9-boxed", "16-9-wide"];
 
+      const G1_URL = "https://kn202712-ops.github.io/KhanhNguyen/";
+      const OLD_G1_URL = "./giao-uoc-linh-hon/index.html";
+
       const DEFAULT_PACKS = ["Giao Ước Linh Hồn", "Lệnh Quân Kỳ", "Liên Minh Tất Sát", "Cổ Tích Khăn Đỏ"];
 
       const DEFAULT_GAMES = [
-        { id: "g1", order: 1, title: "Giao Ước Linh Hồn", pack: "Giao Ước Linh Hồn", url: "./giao-uoc-linh-hon/index.html", cover: "./assets/n1.png", desc: "Mục số 1 · Ảnh n1.png" },
+        { id: "g1", order: 1, title: "Giao Ước Linh Hồn", pack: "Giao Ước Linh Hồn", url: "https://kn202712-ops.github.io/KhanhNguyen/", cover: "./assets/n1.png", desc: "Mục số 1 · Ảnh n1.png" },
         { id: "g2", order: 2, title: "Lệnh Quân Kỳ", pack: "Lệnh Quân Kỳ", url: "./lenh-quan-ky/index.html", cover: "./assets/n2.png", desc: "Mục số 2 · Ảnh n2.png" },
         { id: "g3", order: 3, title: "Liên Minh Tất Sát", pack: "Liên Minh Tất Sát", url: "./lien-minh-tat-sat/index.html", cover: "./assets/n3.png", desc: "Mục số 3 · Ảnh n3.png" },
         { id: "g4", order: 4, title: "Cổ Tích Khăn Đỏ", pack: "Cổ Tích Khăn Đỏ", url: "./co-tich-khan-do/index.html", cover: "./assets/n4.png", desc: "Mục số 4 · Ảnh n4.png" }
       ];
 
       const DEFAULT_VAULT = [
-        { id: "v1", order: 1, label: "Giao Ước Linh Hồn (#1 · n1.png)", url: "./giao-uoc-linh-hon/index.html" },
+        { id: "v1", order: 1, label: "Giao Ước Linh Hồn (#1 · n1.png)", url: "https://kn202712-ops.github.io/KhanhNguyen/" },
         { id: "v2", order: 2, label: "Lệnh Quân Kỳ (#2 · n2.png)", url: "./lenh-quan-ky/index.html" },
         { id: "v3", order: 3, label: "Liên Minh Tất Sát (#3 · n3.png)", url: "./lien-minh-tat-sat/index.html" },
         { id: "v4", order: 4, label: "Cổ Tích Khăn Đỏ (#4 · n4.png)", url: "./co-tich-khan-do/index.html" }
@@ -728,7 +731,9 @@
 
         state.games.forEach((g) => {
           if (g.pack && !state.packs.includes(g.pack)) state.packs.push(g.pack);
+          if (g.id === "g1" && g.url === OLD_G1_URL) g.url = G1_URL;
         });
+        state.vault.forEach((v) => { if (v.id === "v1" && v.url === OLD_G1_URL) v.url = G1_URL; });
         reindexAll(false);
       }
 
@@ -763,6 +768,12 @@
 
         writeJson(KEYS.frame, state.frame);
         if (notify) toast("Đã cập nhật khung");
+      }
+
+      function goToPage(url) {
+        toast("Đang chuyển trang...");
+        try { window.top.location.href = url; }
+        catch (_) { window.location.href = url; }
       }
 
       function openGame(g) {
@@ -967,6 +978,12 @@
         });
 
         $("#packsRenderArea").addEventListener("click", (e) => {
+          const thumb = e.target.closest(".sq-thumb[data-play]");
+          if (thumb) {
+            const tg = state.games.find((x) => x.id === thumb.dataset.play);
+            if (tg && tg.url && tg.url !== "#") goToPage(tg.url);
+            return;
+          }
           const btn = e.target.closest("[data-play]");
           if (!btn) return;
           const g = state.games.find((x) => x.id === btn.dataset.play);
